@@ -1,0 +1,32 @@
+import math
+import pandas as pd
+
+def ayp_C(radio: float):
+    area_c = math.pi * radio**2
+    peri_c = 2 * math.pi * radio
+    print(f"Datos círculo: Área = {area_c:.2f}, Perímetro = {peri_c:.2f}")
+
+def ayp_R(base: float, altura: float):
+    area_r = base * altura
+    peri_r = 2 * (base + altura)
+    print(f"Datos rectángulo: Área = {area_r:.2f}, Perímetro = {peri_r:.2f}")
+
+def ayp_T(base: float, altura: float):
+    area_t = (base * altura) / 2
+    hipotenusa = math.sqrt(base**2 + altura**2)
+    peri_t = base + altura + hipotenusa
+    print(f"Datos triángulo: Área = {area_t:.2f}, Perímetro ≈ {peri_t:.2f}")
+
+df = pd.read_csv("figuras.csv")
+
+for index, row in df.iterrows():
+    figura = row["FIGURA"].strip().lower() 
+    medida1 = float(row["MEDIDA1"])       
+    medida2 = float(row["MEDIDA2"])          
+
+    if figura == "c":
+        ayp_C(medida1)  
+    elif figura == "r":
+        ayp_R(medida1, medida2)
+    else:
+        ayp_T(medida1, medida2)
